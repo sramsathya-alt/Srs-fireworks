@@ -92,7 +92,7 @@ The narration is a computer voice, so you can upload now. Your own voice (or a c
 2. Run `python3 tools/make_video.py vegetables videos` from inside the `tools` folder (`python3 make_video.py vegetables ../videos`).
 3. Your 1080p MP4 is written to `videos/` and the thumbnail to `thumbnails/`.
 
-It needs `ffmpeg`, `espeak-ng`, the `fonts-noto-core` and `fonts-noto-color-emoji` fonts, and `pip install pillow numpy`.
+It needs `ffmpeg`, `espeak-ng`, `mbrola-us1` (female English voice), the `fonts-noto-core` and `fonts-noto-color-emoji` fonts, and `pip install pillow numpy`.
 
 ---
 
