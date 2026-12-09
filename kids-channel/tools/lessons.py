@@ -1,0 +1,63 @@
+# Lesson data: (emoji, English, Tamil, transliteration)
+LESSONS = {
+  "fruits": {
+    "title_en": "Fruits", "title_ta": "பழங்கள்", "bg": (255, 236, 179),
+    "intro": "Let's learn fruits in English and Tamil!",
+    "items": [
+      ("🍎", "Apple", "ஆப்பிள்", "Aappil"),
+      ("🍌", "Banana", "வாழைப்பழம்", "Vaazhaippazham"),
+      ("🥭", "Mango", "மாம்பழம்", "Maambazham"),
+      ("🍇", "Grapes", "திராட்சை", "Thiraatchai"),
+      ("🍊", "Orange", "ஆரஞ்சு", "Aaranju"),
+      ("🍉", "Watermelon", "தர்பூசணி", "Tharpoosani"),
+      ("🍍", "Pineapple", "அன்னாசிப்பழம்", "Annaasippazham"),
+      ("🍋", "Lemon", "எலுமிச்சை", "Elumichchai"),
+      ("🥥", "Coconut", "தேங்காய்", "Thengaai"),
+      ("🍐", "Pear", "பேரிக்காய்", "Perikkaai"),
+    ]},
+  "animals": {
+    "title_en": "Animals", "title_ta": "விலங்குகள்", "bg": (200, 240, 210),
+    "intro": "Let's learn animals in English and Tamil!",
+    "items": [
+      ("🐱", "Cat", "பூனை", "Poonai"),
+      ("🐶", "Dog", "நாய்", "Naai"),
+      ("🐄", "Cow", "பசு", "Pasu"),
+      ("🐘", "Elephant", "யானை", "Yaanai"),
+      ("🦁", "Lion", "சிங்கம்", "Singam"),
+      ("🐯", "Tiger", "புலி", "Puli"),
+      ("🐒", "Monkey", "குரங்கு", "Kurangu"),
+      ("🐴", "Horse", "குதிரை", "Kuthirai"),
+      ("🐰", "Rabbit", "முயல்", "Muyal"),
+      ("🐐", "Goat", "ஆடு", "Aadu"),
+    ]},
+  "numbers": {
+    "title_en": "Numbers 1 to 10", "title_ta": "எண்கள்", "bg": (205, 225, 255),
+    "intro": "Let's count from one to ten in English and Tamil!",
+    "items": [
+      ("1", "One", "ஒன்று", "Ondru"),
+      ("2", "Two", "இரண்டு", "Irandu"),
+      ("3", "Three", "மூன்று", "Moondru"),
+      ("4", "Four", "நான்கு", "Naangu"),
+      ("5", "Five", "ஐந்து", "Ainthu"),
+      ("6", "Six", "ஆறு", "Aaru"),
+      ("7", "Seven", "ஏழு", "Ezhu"),
+      ("8", "Eight", "எட்டு", "Ettu"),
+      ("9", "Nine", "ஒன்பது", "Onbathu"),
+      ("10", "Ten", "பத்து", "Paththu"),
+    ]},
+  "colors": {
+    "title_en": "Colours", "title_ta": "நிறங்கள்", "bg": (245, 225, 255),
+    "intro": "Let's learn colours in English and Tamil!",
+    "items": [
+      ("❤️", "Red", "சிவப்பு", "Sivappu"),
+      ("💙", "Blue", "நீலம்", "Neelam"),
+      ("💚", "Green", "பச்சை", "Pachchai"),
+      ("💛", "Yellow", "மஞ்சள்", "Manjal"),
+      ("🧡", "Orange", "ஆரஞ்சு", "Aaranju"),
+      ("🩷", "Pink", "இளஞ்சிவப்பு", "Ilanjivappu"),
+      ("💜", "Purple", "ஊதா", "Ootha"),
+      ("🤎", "Brown", "பழுப்பு", "Pazhuppu"),
+      ("🖤", "Black", "கருப்பு", "Karuppu"),
+      ("🤍", "White", "வெள்ளை", "Vellai"),
+    ]},
+}
