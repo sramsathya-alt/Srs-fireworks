@@ -12,11 +12,19 @@ EN = lambda s: ImageFont.truetype(FD + "NotoSans-Bold.ttf", s)
 TA = lambda s: ImageFont.truetype(FD + "NotoSansTamil-Bold.ttf", s)
 EMO = ImageFont.truetype(FD + "NotoColorEmoji.ttf", 109)
 CHANNEL = "Kids Learning World"
+KID_VARIANT = "f4"   # espeak-ng female variant
+KID_SHIFT = 1.25     # pitch/formant raise; higher = younger-sounding (1.0 = off)
 SUB = "Tamil & English"
 
 def tts(text, voice, tmp, speed=120):
     p = os.path.join(tmp, f"t{abs(hash((text, voice)))}.wav")
-    subprocess.run(["espeak-ng", "-v", voice, "-s", str(speed), "-p", "60", "-w", p, text], check=True)
+    raw = p + ".raw.wav"
+    # Child-like voice: female variant, high pitch, then shift pitch + formants up (smaller "vocal tract")
+    subprocess.run(["espeak-ng", "-v", voice + "+" + KID_VARIANT, "-s", str(speed), "-p", "85", "-w", raw, text], check=True)
+    with wave.open(raw) as w: rsr = w.getframerate()
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af",
+        f"asetrate={int(rsr * KID_SHIFT)},aresample={SR},atempo={0.92 / KID_SHIFT:.4f},"
+        "highpass=f=180,equalizer=f=3000:t=q:w=1:g=3", "-ac", "1", p], check=True)
     with wave.open(p) as w:
         a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
         sr = w.getframerate()
