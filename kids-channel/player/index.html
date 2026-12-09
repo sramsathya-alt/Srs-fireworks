@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kids Learning Videos</title>
+<meta name="claude:search" content="A bright video player page with four short kids learning videos that teach fruits, animals, numbers and colours in English and Tamil. Visitors pick a lesson from the tabs and watch it play, with the word list shown beside it. Looks like a cheerful children's TV channel page.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful kids TV, clear and big
+   IDEA: a toy TV set showing the lesson
+   PICTURE: the playing video in a chunky rounded frame
+   COLOUR and TYPE: sunny yellow ground, tomato red, sky blue; Baloo Thambi 2 (Tamil + Latin)
+   LAYOUT: title, lesson tabs, big player, word list beneath */
+:root{color-scheme:light dark;--bg:light-dark(#ffd84d,#2a2140);--card:light-dark(#fff,#3a2f57);--ink:light-dark(#2b1d0e,#fff4d6);--red:#e8465a;--blue:#2a6fd1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo Thambi 2",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px);max-width:1240px;margin:auto}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 4px;font-weight:800;text-wrap:balance}
+p.s{margin:0 0 18px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.tabs button{font:inherit;font-weight:800;font-size:17px;min-height:48px;padding:6px 18px;border-radius:999px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.tabs button:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.tv{background:var(--card);border-radius:28px;padding:clamp(8px,1.5vw,16px);box-shadow:0 10px 0 rgba(0,0,0,.18)}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:#000}
+h2{font-size:26px;margin:22px 0 10px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;padding:0;margin:0;list-style:none}
+.words li{background:var(--card);border-radius:16px;padding:10px 14px}
+.words b{display:block;color:var(--red);font-size:19px}.words span{color:light-dark(var(--blue),#8fb8ff);font-size:20px;font-weight:800}
+.words i{display:block;font-size:14px;opacity:.75}
+small{display:block;margin-top:20px;font-size:14px}
+</style></head><body>
+<div class="band">
+<h1>Kids Learning World: Tamil &amp; English</h1>
+<p class="s">Pick a lesson and press play. Each video is about 1 minute 20 seconds long.</p>
+<div class="tabs" id="tabs"></div>
+<div class="tv"><video id="v" controls playsinline preload="metadata"></video></div>
+<h2 id="h"></h2>
+<ul class="words" id="w"></ul>
+<small>The narration is a computer voice, ready to be replaced with your own recording.</small>
+</div>
+<script>
+{
+const L=[
+ {k:"fruits",n:"Fruits",t:"பழங்கள்",w:[["Apple","ஆப்பிள்","Aappil"],["Banana","வாழைப்பழம்","Vaazhaippazham"],["Mango","மாம்பழம்","Maambazham"],["Grapes","திராட்சை","Thiraatchai"],["Orange","ஆரஞ்சு","Aaranju"],["Watermelon","தர்பூசணி","Tharpoosani"],["Pineapple","அன்னாசிப்பழம்","Annaasippazham"],["Lemon","எலுமிச்சை","Elumichchai"],["Coconut","தேங்காய்","Thengaai"],["Pear","பேரிக்காய்","Perikkaai"]]},
+ {k:"animals",n:"Animals",t:"விலங்குகள்",w:[["Cat","பூனை","Poonai"],["Dog","நாய்","Naai"],["Cow","பசு","Pasu"],["Elephant","யானை","Yaanai"],["Lion","சிங்கம்","Singam"],["Tiger","புலி","Puli"],["Monkey","குரங்கு","Kurangu"],["Horse","குதிரை","Kuthirai"],["Rabbit","முயல்","Muyal"],["Goat","ஆடு","Aadu"]]},
+ {k:"numbers",n:"Numbers",t:"எண்கள்",w:[["1 One","ஒன்று","Ondru"],["2 Two","இரண்டு","Irandu"],["3 Three","மூன்று","Moondru"],["4 Four","நான்கு","Naangu"],["5 Five","ஐந்து","Ainthu"],["6 Six","ஆறு","Aaru"],["7 Seven","ஏழு","Ezhu"],["8 Eight","எட்டு","Ettu"],["9 Nine","ஒன்பது","Onbathu"],["10 Ten","பத்து","Paththu"]]},
+ {k:"colors",n:"Colours",t:"நிறங்கள்",w:[["Red","சிவப்பு","Sivappu"],["Blue","நீலம்","Neelam"],["Green","பச்சை","Pachchai"],["Yellow","மஞ்சள்","Manjal"],["Orange","ஆரஞ்சு","Aaranju"],["Pink","இளஞ்சிவப்பு","Ilanjivappu"],["Purple","ஊதா","Ootha"],["Brown","பழுப்பு","Pazhuppu"],["Black","கருப்பு","Karuppu"],["White","வெள்ளை","Vellai"]]}
+];
+const tabs=document.getElementById('tabs'),v=document.getElementById('v'),h=document.getElementById('h'),w=document.getElementById('w');
+tabs.innerHTML=L.map((l,i)=>`<button data-i="${i}" aria-pressed="false">${l.n} · ${l.t}</button>`).join('');
+function show(i,play){const l=L[i];
+ tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+ v.poster=l.k+'_thumbnail.png';v.src=l.k+'_tamil_english.mp4';
+ h.textContent=`Words in this video: ${l.n} · ${l.t}`;
+ w.innerHTML=l.w.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span><i>${x[2]}</i></li>`).join('');
+ if(play)v.play().catch(()=>{});
+ try{localStorage.setItem('lesson',i)}catch(e){}}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+let s=0;try{s=+(localStorage.getItem('lesson')||0)}catch(e){}
+show(L[s]?s:0,false);
+}
+</script></body></html>
